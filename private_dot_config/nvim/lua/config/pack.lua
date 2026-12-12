@@ -4,9 +4,6 @@ end, { desc = 'List installed packages' })
 
 vim.api.nvim_create_user_command('Packupdate', function()
   vim.pack.update()
-end, { desc = 'List installed packages' })
-
-vim.api.nvim_create_user_command('Packprune', function()
   local nonactive = vim
     .iter(vim.pack.get())
     :filter(function(x)
@@ -17,7 +14,7 @@ vim.api.nvim_create_user_command('Packprune', function()
     end)
     :totable()
   vim.pack.del(nonactive)
-end, { desc = 'Prune unused packages' })
+end, { desc = 'Update installed packages' })
 
 -- Builtin plugins
 vim.cmd.packadd 'nvim.difftool'
