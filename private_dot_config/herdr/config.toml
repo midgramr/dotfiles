@@ -1,0 +1,27 @@
+onboarding = false
+
+[keys]
+prefix = "ctrl+a"
+
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[theme.custom]
+accent      = "#ea9875"
+panel_bg    = "#171311"
+surface0    = "#201b19"
+surface1    = "#2a2422"
+surface_dim = "#0f0c0a"
+overlay0    = "#d25780"
+overlay1    = "#a09384"
+text        = "#e6d5c2"
+subtext0    = "#a09384"
+mauve       = "#d1766e"
+green       = "#99af6b"
+yellow      = "#fcba81"
+red         = "#d25780"
+blue        = "#4e89a2"
+teal        = "#20c9cb"
+peach       = "#ea9875"

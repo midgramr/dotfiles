@@ -137,6 +137,36 @@
   }
 }
 
+@-moz-document url-prefix("about:addons"),
+  url("chrome://mozapps/content/extensions/aboutaddons.html") {
+  @media not (forced-colors: active) {
+    /* The categories sidebar renders inside categories-box's shadow tree, so
+     * the tokens have to be set on the components themselves, not on :root. */
+    moz-page-nav,
+    moz-page-nav-button {
+      --page-nav-button-background-color: transparent !important;
+      --page-nav-button-background-color-selected: var(--uc-cendre-sel) !important;
+      --page-nav-button-background-color-hover: var(--uc-cendre-bg1) !important;
+      --page-nav-button-background-color-active: var(--uc-cendre-bg1) !important;
+      --page-nav-button-text-color: var(--uc-cendre-fg) !important;
+      --page-nav-button-text-color-selected: var(--uc-cendre-fg) !important;
+      --page-nav-button-text-color-hover: var(--uc-cendre-fg) !important;
+      --page-nav-button-text-color-active: var(--uc-cendre-fg) !important;
+      --page-nav-button-indicator-background-color: var(--uc-cendre-ember) !important;
+    }
+
+    moz-page-nav-button:hover {
+      --page-nav-button-background-color-selected: var(--uc-cendre-sel) !important;
+    }
+
+    /* The themes mode picker's default border is --border-color-interactive,
+     * which is unset on about: pages and falls back to a light grey. */
+    moz-segmented-control {
+      --segmented-control-border-color: transparent !important;
+    }
+  }
+}
+
 @-moz-document url-prefix("about:firefoxview") {
   @media not (forced-colors: active) {
     :root {

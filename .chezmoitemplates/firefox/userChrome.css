@@ -210,6 +210,17 @@
   #appMenu-popup toolbarbutton.subviewbutton:not([disabled]):hover {
     background-color: var(--uc-cendre-bg2) !important;
   }
+
+  /* Same treatment as the quit dialog: quiet button border instead of Nova's
+   * accent border, and a darkened-ember pressed primary button. The ghost rows
+   * (Manage VPN rules/Settings) get the raised surface baked in at :root, so
+   * reset them to the panel background. */
+  #PanelUI-ipprotection,
+  #PanelUI-ipprotection-locations {
+    --button-border-color: var(--uc-cendre-bg3) !important;
+    --button-background-color-primary-active: color-mix(in srgb, var(--uc-cendre-ember) 75%, var(--uc-cendre-deep)) !important;
+    --button-background-color-ghost: transparent !important;
+  }
 }
 
 /* Nova borders buttons with the accent color; use the quiet border from
