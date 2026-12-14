@@ -1,0 +1,47 @@
+---
+name: everforest-theme
+description: Use when the user wants to theme, retheme, or color-match an app/config (rofi, i3, dunst, picom, alacritty, wezterm, waybar, kitty, tmux, etc.) to Everforest. Reads the palette and color semantics from the local everforest nvim plugin source instead of guessing hex values from memory.
+---
+
+# Everforest theming
+
+Source of truth lives at `{{ .chezmoi.homeDir }}/.local/share/nvim/site/pack/core/opt/everforest/`:
+
+- `palette.md` — human-readable table of every color identifier (`bg0`, `bg1`, `fg`, `red`, `orange`, `yellow`,
+  `green`, `aqua`, `blue`, `purple`, `grey0`, `grey1`, `grey2`, `statusline1-3`, etc.) with hex values for every
+  variant, plus a "Usages" column describing what each color is semantically for. Read this first.
+- `autoload/everforest.vim` — the `everforest#get_palette()` function is the authoritative hex source if `palette.md`
+  is ever ambiguous or out of date.
+
+Always read `palette.md` (or the relevant section of it) before writing colors — do not recall Everforest hex codes
+from memory, they are easy to mix up between variants.
+
+## Steps
+
+1. **Determine background + contrast variant.** Everforest has `dark`/`light` background and `hard`/`medium`/`soft`
+   contrast. Before asking the user, check other already-themed configs in this dotfiles repo for precedent — e.g.
+   `grep -rE "#2d353b|#232a2e|#343f44"` (dark medium hex) across `~/.local/share/chezmoi` or the live `~/.config`.
+   If another app (i3, rofi, etc.) already uses a specific variant, match it for consistency. Only ask the user if
+   there's no existing precedent and it isn't obvious from context (e.g. system is set to light/dark mode).
+
+2. **Read the palette.** Pull the exact hex values for the chosen variant from `palette.md`.
+
+3. **Map semantics, not just colors.** Don't just swap in colors positionally — match by meaning:
+   - `bg0`/`bg1`/`bg2` → main background / panel / popup backgrounds (increasing elevation)
+   - `fg` → primary text
+   - `grey0`/`grey1`/`grey2` → muted text, comments, borders, separators
+   - `red` → errors, urgent/critical states
+   - `orange` → warnings, prompts/accents
+   - `yellow` → secondary warnings, selection/highlight text
+   - `green` → success, primary accent, active/focused state
+   - `aqua`/`blue` → info, links, secondary accents
+   - `purple` → constants/special, tertiary accent
+   - `statusline1-3` → status/mode indicators if the app has them
+   Preserve the target app's existing variable names/structure — only replace the color values, don't invent new
+   keys or restructure the config unless asked.
+
+4. **Apply to the target config** using its native format (rasi `*{}` block, i3 `client.*` lines, TOML/YAML color
+   tables, dunstrc sections, lua tables, CSS variables, etc.).
+
+5. After editing, no build/restart step is needed for most WMs/tools to pick it up on next launch, but mention if
+   the app needs a reload (e.g. `i3-msg reload`, restarting rofi/dunst) so the user can see it applied.

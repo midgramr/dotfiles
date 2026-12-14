@@ -1,0 +1,7 @@
+[Unit]
+Description=Create kitty sessions for active Jira tickets and save open sessions
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/bin/kitty-jira-sessions.py

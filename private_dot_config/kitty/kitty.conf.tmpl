@@ -1,7 +1,7 @@
 geninclude shell-env.sh
 
 shell {{ lookPath "fish" }} -l
-startup_session $HOME/.local/bin/default.kitty-session
+startup_session $HOME/.local/share/kitty-sessions/default.kitty-session
 term xterm-kitty
 confirm_os_window_close 0
 {{ if eq .chezmoi.os "darwin" -}}
@@ -9,8 +9,6 @@ hide_window_decorations titlebar-only
 macos_window_resizable yes
 macos_option_as_alt both
 macos_show_window_title_in none
-{{ else -}}
-hide_window_decorations yes
 {{ end -}}
 window_padding_width 2
 window_margin_width 0
@@ -64,7 +62,8 @@ action_alias kitty_scrollback_nvim kitten $HOME/.local/share/nvim/site/pack/core
 map kitty_mod+h kitty_scrollback_nvim
 
 map alt+tab goto_session -1
-map alt+f launch --type=overlay $HOME/.local/bin/kitty-zoxide-sessions.py --auto-close --ansi
+map alt+f launch --type=overlay $HOME/.local/bin/kitty-session-picker.sh --auto-close --ansi
+map alt+s launch --type=background $HOME/.local/bin/kitty-jira-sessions.py
 
 # smart-splits.nvim and kitty-scrollback.nvim use this local socket.
 allow_remote_control socket-only
