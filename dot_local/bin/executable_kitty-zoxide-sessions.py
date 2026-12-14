@@ -67,6 +67,12 @@ def resolve_session_dir() -> Path:
     return base_dir / "kitty-sessions"
 
 
+def resolve_config_dir() -> Path:
+    config_home = os.environ.get("XDG_CONFIG_HOME")
+    base_dir = Path(config_home) if config_home else Path.home() / ".config"
+    return base_dir / "kitty"
+
+
 def select_item(candidates: str, prompt: str, *, ansi: bool) -> tuple[str, int]:
     try:
         fzf_command = ["fzf", "--reverse", "--no-sort", "--prompt", prompt]
@@ -241,7 +247,7 @@ class SessionSelection(Operation):
         session_name: str,
         template_path: Path | None,
     ) -> str | int:
-        default_template = Path(__file__).with_name("default.kitty-session")
+        default_template = resolve_config_dir() / "default.kitty-session"
 
         template = None
         for candidate in [path for path in (template_path, default_template) if path]:

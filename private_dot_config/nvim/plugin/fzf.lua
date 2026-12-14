@@ -43,12 +43,12 @@ require('fzf-lua').setup {
 
 -- Buffers/files
 vim.keymap.set('n', '<C-k>', FzfLua.builtin, { desc = 'fzf builtin' })
-vim.keymap.set('n', '<C-f>', FzfLua.files, { desc = 'fzf files' })
+vim.keymap.set('n', '<Leader>f', FzfLua.files, { desc = 'fzf files' })
 vim.keymap.set('n', '<Leader>h', FzfLua.history, { desc = 'fzf history' })
 vim.keymap.set('n', '<Leader>/', FzfLua.blines, { desc = 'fzf blines' })
 
 -- Grep
-vim.keymap.set('n', '<C-l>', FzfLua.live_grep, { desc = 'fzf live_grep' })
+vim.keymap.set('n', '<Leader>l', FzfLua.live_grep, { desc = 'fzf live_grep' })
 
 -- Git
 vim.keymap.set('n', '<Leader>gc', FzfLua.git_bcommits, { desc = 'fzf bcommits' })
@@ -73,6 +73,5 @@ vim.api.nvim_create_autocmd('LspAttach', {
 vim.keymap.set('n', '<Leader>r', FzfLua.resume, { desc = 'fzf resume' })
 vim.keymap.set('n', '<Leader>o', FzfLua.nvim_options, { desc = 'fzf nvim_options' })
 vim.keymap.set('n', '<C-h>', FzfLua.help_tags, { desc = 'fzf help_tags' })
-vim.keymap.set('n', '<C-z>', FzfLua.zoxide, { desc = 'fzf zoxide' })
 
 FzfLua.register_ui_select()

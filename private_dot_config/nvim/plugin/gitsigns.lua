@@ -24,10 +24,10 @@ gitsigns.setup {
       preview = true,
       target = 'all',
     }
-    map('n', '[c', function()
+    map('n', '[h', function()
       gitsigns.nav_hunk('prev', nav_opts)
     end, { desc = 'Previous hunk' })
-    map('n', ']c', function()
+    map('n', ']h', function()
       gitsigns.nav_hunk('next', nav_opts)
     end, { desc = 'Previous hunk' })
 
