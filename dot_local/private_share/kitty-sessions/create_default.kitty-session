@@ -1,0 +1,3 @@
+# Default startup session; inherit the launch directory.
+new_tab default
+launch

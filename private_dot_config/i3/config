@@ -61,7 +61,6 @@ focus_on_window_activation focus
 exec_always --no-startup-id picom --backend glx
 exec_always --no-startup-id $HOME/.config/polybar/launch.sh
 exec_always --no-startup-id xmodmap ~/.Xmodmap
-bindsym $super+x exec --no-startup-id xmodmap ~/.Xmodmap
 
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
