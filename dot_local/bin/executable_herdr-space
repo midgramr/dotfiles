@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Kitty shell: attach to the shared herdr session, reusing the ticket's workspace if one exists.
+# Falls back to a plain login fish when already inside herdr or herdr is missing.
+if [[ -n "$HERDR_PANE_ID" ]] || ! command -v herdr >/dev/null; then
+  exec fish -l
+fi
+
+ticket=$(grep -oE '^[A-Z][A-Z0-9]+-[0-9]+' <<<"${1:-}")
+
+if workspaces=$(herdr workspace list 2>/dev/null); then
+  existing=""
+  if [[ -n "$ticket" ]]; then
+    existing=$(jq -r --arg t "$ticket" 'first(.result.workspaces[] | select(.label | test("(^|[^A-Z0-9])" + $t + "($|[^0-9])")) | .workspace_id) // empty' <<<"$workspaces")
+  fi
+  if [[ -n "$existing" ]]; then
+    herdr workspace focus "$existing" >/dev/null
+  else
+    herdr workspace create --cwd "$PWD" ${ticket:+--label "$ticket"} --focus >/dev/null
+  fi
+fi
+exec herdr

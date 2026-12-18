@@ -17,9 +17,9 @@ JIRA_URL = "https://thetradedesk.atlassian.net"
 JQL = 'assignee = currentUser() AND status in ("Open", "Design", "In Progress") AND issuetype != Epic'
 DONE_STATUSES = '("Dev Complete", "Approved")'
 TICKET_PATTERN = re.compile(r"^([A-Z][A-Z0-9]+-\d+)(?::|$)")
-FIELDS = "summary,status,issuetype,priority,parent,reporter,labels,description"
+FIELDS = "summary"
 SECRETS_FILE = Path.home() / ".config" / "fish" / "conf.d" / "secrets.fish"
-TEMPLATE = Path(__file__).with_name("default.kitty-session")
+TEMPLATE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "kitty" / "default.kitty-session"
 
 
 def session_dir() -> Path:
@@ -44,10 +44,6 @@ def atlassian_email() -> str:
     return subprocess.run(
         ["git", "config", "--global", "user.email"], stdout=subprocess.PIPE, text=True, check=True
     ).stdout.strip()
-
-
-def notes_dir() -> Path:
-    return session_dir() / "notes"
 
 
 def search(email: str, token: str, jql: str) -> list[dict]:
@@ -76,77 +72,6 @@ def fetch_tickets(jql: str) -> list[dict]:
         return search(email, refreshed, jql)
 
 
-def browse_url(key: str) -> str:
-    return f"{JIRA_URL}/browse/{key}"
-
-
-def adf_to_markdown(node: dict, depth: int = 0) -> str:
-    kind = node.get("type")
-    children = node.get("content", [])
-    if kind == "text":
-        text = node.get("text", "")
-        for mark in node.get("marks", []):
-            if mark["type"] == "link":
-                text = f"[{text}]({mark['attrs']['href']})"
-            elif mark["type"] == "code":
-                text = f"`{text}`"
-            elif mark["type"] == "strong":
-                text = f"**{text}**"
-            elif mark["type"] == "em":
-                text = f"*{text}*"
-        return text
-    if kind == "hardBreak":
-        return "\n"
-    if kind in ("inlineCard", "blockCard", "embedCard"):
-        url = node.get("attrs", {}).get("url", "")
-        return f"<{url}>"
-    if kind == "mention":
-        return node.get("attrs", {}).get("text", "")
-    if kind == "emoji":
-        return node.get("attrs", {}).get("text", "")
-    inner = "".join(adf_to_markdown(c, depth) for c in children)
-    if kind == "paragraph":
-        return inner + "\n\n"
-    if kind == "heading":
-        return "#" * (node["attrs"].get("level", 1) + 2) + f" {inner}\n\n"
-    if kind == "codeBlock":
-        return f"```{node.get('attrs', {}).get('language', '')}\n{inner}\n```\n\n"
-    if kind == "blockquote":
-        return "".join(f"> {line}\n" for line in inner.strip().splitlines()) + "\n"
-    if kind in ("bulletList", "orderedList"):
-        lines = []
-        for i, item in enumerate(children, 1):
-            marker = f"{i}." if kind == "orderedList" else "-"
-            body = "".join(adf_to_markdown(c, depth + 1) for c in item.get("content", [])).strip()
-            lines.append("  " * depth + f"{marker} {body}")
-        return "\n".join(lines) + ("\n" if depth else "\n\n")
-    if kind == "rule":
-        return "---\n\n"
-    return inner
-
-
-def write_note(issue: dict) -> Path:
-    key, fields = issue["key"], issue["fields"]
-    lines = [f"# [{key}]({browse_url(key)}): {fields['summary']}", ""]
-    if fields.get("parent"):
-        parent = fields["parent"]
-        lines.append(f"- **Parent:** [{parent['key']}]({browse_url(parent['key'])}): {parent['fields']['summary']}")
-    for label, field in (("Type", "issuetype"), ("Status", "status"), ("Priority", "priority")):
-        if fields.get(field):
-            lines.append(f"- **{label}:** {fields[field]['name']}")
-    if fields.get("reporter"):
-        lines.append(f"- **Reporter:** {fields['reporter']['displayName']}")
-    if fields.get("labels"):
-        lines.append(f"- **Labels:** {', '.join(fields['labels'])}")
-    lines += ["", "## Description", ""]
-    description = fields.get("description")
-    lines.append(adf_to_markdown(description).strip() if description else "_No description_")
-    note = notes_dir() / f"{key}.md"
-    note.parent.mkdir(parents=True, exist_ok=True)
-    note.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return note
-
-
 def ticket_of(path: Path) -> str | None:
     match = TICKET_PATTERN.match(path.stem)
     return match.group(1) if match else None
@@ -159,14 +84,12 @@ def create_sessions(issues: list[dict]) -> None:
     existing = {ticket_of(p) for p in directory.glob("*.kitty-session")}
     for issue in issues:
         key = issue["key"]
-        note = write_note(issue)
         if key in existing:
             continue
         name = f"{key}: {issue['fields']['summary']}".replace("/", "-")
         session_file = directory / f"{name}.kitty-session"
-        note_tab = f'new_tab {key} notes\ncd {notes_dir()}\nlaunch --title "{key} notes" nvim {note}\n\n'
         session_file.write_text(
-            note_tab + template.replace("@@session-path@@", str(Path.home())).replace("@@session@@", name),
+            template.replace("@@session-path@@", str(Path.home())).replace("@@session@@", name),
             encoding="utf-8",
         )
         print(f"Created session {session_file}")
@@ -181,7 +104,6 @@ def delete_done_sessions() -> None:
     for issue in done:
         key = issue["key"]
         existing[key].unlink(missing_ok=True)
-        (notes_dir() / f"{key}.md").unlink(missing_ok=True)
         print(f"Deleted session {key}")
 
 

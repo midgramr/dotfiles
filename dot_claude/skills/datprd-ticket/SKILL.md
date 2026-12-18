@@ -35,4 +35,14 @@ Do not infer either one from context.
   `assignToSprint`. If that name does not resolve, fall back to `assignToSprint: "active"` and
   report which sprint was used.
 
+## Title and description
+
+These override the `jira-context` length targets.
+
+- **Title:** at most ~8 words, verb-first, no file or class names unless essential
+  (e.g. `Speed up user clustering segment reads`).
+- **Description:** 2–4 short bullets or sentences: the problem, then what to change.
+  Skip metrics, file counts, out-of-scope/follow-up sections and headings unless the user
+  asks for them.
+
 Show the resolved parent and sprint in the confirmation step before creating.

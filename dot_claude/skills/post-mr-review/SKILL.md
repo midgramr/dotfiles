@@ -1,15 +1,18 @@
 ---
 name: post-mr-review
-description: Post an MR review request to #scrum-data-products on Slack, with the Jira ticket, the MR(s) (including any related airflow-dags MR), a reviewer mention and a one-sentence summary. Use when asked to "post the MR to slack", "ask for review in scrum-data-products", or similar.
+description: Post an MR review request to #scrum-data-products on Slack, with the Jira ticket, the MR(s) (including any related airflow-dags MR), an optional reviewer mention and a one-sentence summary. Use when asked to "post the MR to slack", "ask for review in scrum-data-products", or similar.
 ---
 
 # Post MR review request to #scrum-data-products
 
+## Ticket
+Take it from the current kitty session. Its name is `<KEY>: <title>`:
+`kitty @ ls | jq -r --argjson w "$KITTY_WINDOW_ID" '.[].tabs[] | select(any(.windows[]; .id==$w)) | [.. | .session_name? // empty] | unique[]'`
+The ticket's notes are in `~/.local/share/kitty-sessions/notes/<KEY>.md`. Read them for the summary.
+If no session matches, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
+
 ## Gather
-1. **Ticket**: Take it from the current kitty session. Its name is `<KEY>: <title>`:
-   `kitty @ ls | jq -r --argjson w "$KITTY_WINDOW_ID" '.[].tabs[] | select(any(.windows[]; .id==$w)) | [.. | .session_name? // empty] | unique[]'`
-   The ticket's notes are in `~/.local/share/kitty-sessions/notes/<KEY>.md`. Read them for the summary.
-   If no session matches, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
+1. **Ticket**: from above.
 2. **Repo MR**: `glab mr list --source-branch "$(git branch --show-current)"` in the current repo (or use the MR just created).
 3. **Related airflow MR** (if any): `glab mr list -R thetradedesk/airflow-dags --search <KEY>` — note the project is actually `thetradedesk/teams/dataproc/airflow-dags`, so link as `https://gitlab.adsrvr.org/thetradedesk/teams/dataproc/airflow-dags/-/merge_requests/<IID>`.
 4. **Summary**: one sentence from the diff/MR description.
