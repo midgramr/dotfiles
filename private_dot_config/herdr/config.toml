@@ -42,3 +42,6 @@ p=$("$h" tab create --workspace "$ws" --label "$n" --focus | jq -r .result.root_
 "$h" agent start "$ws-agent-$n" --kind claude --pane "$p"
 '''
 description = "new claude agent tab"
+
+[ui.sound]
+enabled = false

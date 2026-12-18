@@ -63,7 +63,7 @@ action_alias kitty_scrollback_nvim kitten $HOME/.local/share/nvim/site/pack/core
 map kitty_mod+h kitty_scrollback_nvim
 
 map alt+tab goto_session -1
-map alt+f launch --type=overlay $HOME/.local/bin/kitty-session-picker.sh --auto-close --ansi
+map alt+f launch --type=overlay $HOME/.local/bin/kitty-session-picker.py --auto-close --ansi
 {{ if hasSuffix "@thetradedesk.com" .email -}}
 map alt+s launch --type=background $HOME/.local/bin/kitty-jira-sessions.py
 {{ else -}}

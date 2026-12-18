@@ -1,9 +1,8 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.10.0",
   "showHardwareCursor": false,
   "defaultProjectTrust": "always",
   "enableInstallTelemetry": true,
-  "showCacheMissNotices": true,
   "markdown": {
     "mermaid": "streaming"
   },
@@ -11,7 +10,7 @@
   "transport": "auto",
   "hideThinkingBlock": true,
   "defaultProvider": "openrouter",
-  "defaultModel": "deepseek/deepseek-v4.1-flash",
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1214",
   "packages": [
     "npm:pi-web-access",
     "npm:@juicesharp/rpiv-todo",
@@ -24,8 +23,7 @@
   ],
   "theme": "cendre",
   "modelThinkingLevels": {
-    "openrouter/z-ai/glm-5.3-flash": "low",
-    "openrouter/deepseek/deepseek-v4.1-flash": "low"
+    "openrouter/deepseek/deepseek-v4.1-flash-1214": "low"
   },
   "extensions": [
     "-builtin:mcp"
@@ -33,5 +31,11 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
   }
 }
