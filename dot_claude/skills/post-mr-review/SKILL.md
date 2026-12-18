@@ -6,10 +6,10 @@ description: Post an MR review request to #scrum-data-products on Slack, with th
 # Post MR review request to #scrum-data-products
 
 ## Ticket
-Take it from the current kitty session. Its name is `<KEY>: <title>`:
-`kitty @ ls | jq -r --argjson w "$KITTY_WINDOW_ID" '.[].tabs[] | select(any(.windows[]; .id==$w)) | [.. | .session_name? // empty] | unique[]'`
+Take it from the current herdr workspace. Its label is the ticket key (e.g. `DATPRD-5946`); get the title from Jira:
+`herdr workspace get "$HERDR_WORKSPACE_ID" | jq -r .result.workspace.label`
 The ticket's notes are in `~/.local/share/kitty-sessions/notes/<KEY>.md`. Read them for the summary.
-If no session matches, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
+If the label is not a ticket key, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
 
 ## Gather
 1. **Ticket**: from above.
@@ -30,5 +30,8 @@ One-sentence summary
 Use raw URLs, never `<url|label>` embedded links. Prefix the summary with `<@ID> ` only if the user requested a tag.
 Omit the Airflow line if none exists; label each MR line by repo when there are several.
 
+## Confirm
+Show the user the exact draft message and ask for confirmation before posting. Apply any requested edits and re-confirm. Never post without explicit approval.
+
 ## Send
-Post with `slack_send_message` to `C021PK3QL72` and return the message link.
+Once approved, post with `slack_send_message` to `C021PK3QL72` and return the message link.

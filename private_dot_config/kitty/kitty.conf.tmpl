@@ -1,7 +1,6 @@
 geninclude shell-env.sh
 
 shell {{ lookPath "fish" }} -l
-startup_session $HOME/.local/share/kitty-sessions/default.kitty-session
 term xterm-kitty
 confirm_os_window_close 0
 {{ if eq .chezmoi.os "darwin" -}}
@@ -30,98 +29,11 @@ include cendre.conf
 cursor_blink_interval 0
 scrollbar_handle_color #362f2c
 
-tab_bar_edge bottom
-tab_bar_margin_width {{ if eq .chezmoi.os "linux" }}0{{ else }}4{{ end }}
-tab_bar_min_tabs 1
-tab_bar_style custom
-tab_separator ""
-tab_bar_background #0f0c0a
-active_tab_font_style normal
-inactive_tab_font_style normal
-tab_title_template " {index} {tab.active_exe} "
-tab_bar_filter session:~ or session:^$
+tab_bar_style hidden
 box_drawing_scale 0.001, 0.5, 1.5, 2
 
 enabled_layouts splits
-map super+[ scroll_to_prompt -1
-map super+] scroll_to_prompt 1
-map super+k select_tab
-map super+l debug_config
-map super+p command_palette
-map super+r load_config_file
-map super+w close_window
-map super+shift+w close_tab
-map super+x kitty_scrollback_nvim
-map super+f search_scrollback
-map alt+backslash launch --location=vsplit --cwd=current
-map alt+- launch --location=hsplit --cwd=current
-map alt+equal layout_action equalize
-map super+t new_tab_with_cwd
-
-# kitty-scrollback.nvim provides the Neovim scrollback overlay.
-action_alias kitty_scrollback_nvim kitten $HOME/.local/share/nvim/site/pack/core/opt/kitty-scrollback.nvim/python/kitty_scrollback_nvim.py
-map kitty_mod+h kitty_scrollback_nvim
-
-map alt+tab goto_session -1
-map alt+f launch --type=overlay $HOME/.local/bin/kitty-session-picker.py --auto-close --ansi
-{{ if hasSuffix "@thetradedesk.com" .email -}}
-map alt+s launch --type=background $HOME/.local/bin/kitty-jira-sessions.py
-{{ else -}}
-map alt+s launch --type=background --cwd=current $HOME/.local/bin/kitty-save-cwd-session.py
-{{ end -}}
-map alt+shift+s launch --type=background $HOME/.local/bin/kitty-save-sessions.py
 
 # smart-splits.nvim and kitty-scrollback.nvim use this local socket.
 allow_remote_control socket-only
 listen_on {{ if eq .chezmoi.os "linux" }}unix:@kitty-{kitty_pid}{{ else }}unix:kitty-{kitty_pid}{{ end }}
-map alt+1 goto_tab 1
-map super+1 goto_tab 1
-map ctrl+alt+1 kitten move_tab.py 1
-map alt+2 goto_tab 2
-map super+2 goto_tab 2
-map ctrl+alt+2 kitten move_tab.py 2
-map alt+3 goto_tab 3
-map super+3 goto_tab 3
-map ctrl+alt+3 kitten move_tab.py 3
-map alt+4 goto_tab 4
-map super+4 goto_tab 4
-map ctrl+alt+4 kitten move_tab.py 4
-map alt+5 goto_tab 5
-map super+5 goto_tab 5
-map ctrl+alt+5 kitten move_tab.py 5
-map alt+6 goto_tab 6
-map super+6 goto_tab 6
-map ctrl+alt+6 kitten move_tab.py 6
-map alt+7 goto_tab 7
-map super+7 goto_tab 7
-map ctrl+alt+7 kitten move_tab.py 7
-map alt+8 goto_tab 8
-map super+8 goto_tab 8
-map ctrl+alt+8 kitten move_tab.py 8
-map alt+9 goto_tab 9
-map super+9 goto_tab 9
-map ctrl+alt+9 kitten move_tab.py 9
-map alt+h neighboring_window left
-map ctrl+alt+h move_window left
-map ctrl+alt+shift+h combine : goto_layout splits : layout_action move_to_screen_edge left
-map alt+shift+h kitten relative_resize.py left 3 alt+shift+h
-map --when-focus-on var:IS_NVIM alt+h
-map --when-focus-on var:IS_NVIM alt+shift+h
-map alt+j neighboring_window down
-map ctrl+alt+j move_window down
-map ctrl+alt+shift+j combine : goto_layout splits : layout_action move_to_screen_edge bottom
-map alt+shift+j kitten relative_resize.py down 3 alt+shift+j
-map --when-focus-on var:IS_NVIM alt+j
-map --when-focus-on var:IS_NVIM alt+shift+j
-map alt+k neighboring_window up
-map ctrl+alt+k move_window up
-map ctrl+alt+shift+k combine : goto_layout splits : layout_action move_to_screen_edge top
-map alt+shift+k kitten relative_resize.py up 3 alt+shift+k
-map --when-focus-on var:IS_NVIM alt+k
-map --when-focus-on var:IS_NVIM alt+shift+k
-map alt+l neighboring_window right
-map ctrl+alt+l move_window right
-map ctrl+alt+shift+l combine : goto_layout splits : layout_action move_to_screen_edge right
-map alt+shift+l kitten relative_resize.py right 3 alt+shift+l
-map --when-focus-on var:IS_NVIM alt+l
-map --when-focus-on var:IS_NVIM alt+shift+l

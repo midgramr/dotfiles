@@ -2,6 +2,29 @@ onboarding = false
 
 [keys]
 prefix = "ctrl+a"
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+swap_pane_left = ["prefix+shift+h", "ctrl+alt+h"]
+swap_pane_down = ["prefix+shift+j", "ctrl+alt+j"]
+swap_pane_up = ["prefix+shift+k", "ctrl+alt+k"]
+swap_pane_right = ["prefix+shift+l", "ctrl+alt+l"]
+resize_pane_left = "alt+shift+h"
+resize_pane_down = "alt+shift+j"
+resize_pane_up = "alt+shift+k"
+resize_pane_right = "alt+shift+l"
+split_vertical = ["prefix+v", "alt+backslash"]
+split_horizontal = ["prefix+minus", "alt+minus"]
+switch_tab = ["prefix+1..9", "alt+1..9", "super+1..9"]
+new_tab = ["prefix+c", "super+t"]
+close_pane = ["prefix+x", "super+w"]
+close_tab = ["prefix+shift+x", "super+shift+w"]
+copy_mode = ["prefix+[", "super+f"]
+edit_scrollback = ["prefix+e", "super+x"]
+workspace_picker = ["prefix+w", "alt+f"]
+previous_workspace = "alt+tab"
+reload_config = ["prefix+shift+r", "super+r"]
 
 [theme]
 name = "terminal"
@@ -45,3 +68,27 @@ description = "new claude agent tab"
 
 [ui.sound]
 enabled = false
+
+[[keys.command]]
+key = "alt+h"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.left"
+description = "navigate left (neovim/herdr)"
+
+[[keys.command]]
+key = "alt+j"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.down"
+description = "navigate down (neovim/herdr)"
+
+[[keys.command]]
+key = "alt+k"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.up"
+description = "navigate up (neovim/herdr)"
+
+[[keys.command]]
+key = "alt+l"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.right"
+description = "navigate right (neovim/herdr)"

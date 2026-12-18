@@ -1,15 +1,15 @@
 ---
 name: create-ticket-mr
-description: For the Jira ticket of the current kitty session, create/switch to its branch, commit and push outstanding changes, and open a GitLab MR. Use when asked to "create the MR", "push this up", "ship this branch", or similar.
+description: For the Jira ticket of the current herdr workspace, create/switch to its branch, commit and push outstanding changes, and open a GitLab MR. Use when asked to "create the MR", "push this up", "ship this branch", or similar.
 ---
 
 # Create the MR for the current ticket
 
 ## Ticket
-Take it from the current kitty session. Its name is `<KEY>: <title>`:
-`kitty @ ls | jq -r --argjson w "$KITTY_WINDOW_ID" '.[].tabs[] | select(any(.windows[]; .id==$w)) | [.. | .session_name? // empty] | unique[]'`
+Take it from the current herdr workspace. Its label is the ticket key (e.g. `DATPRD-5946`); get the title from Jira:
+`herdr workspace get "$HERDR_WORKSPACE_ID" | jq -r .result.workspace.label`
 The ticket's notes are in `~/.local/share/kitty-sessions/notes/<KEY>.md`.
-If no session matches, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
+If the label is not a ticket key, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
 
 ## Steps
 1. **Branch**: If the current branch already contains `<KEY>`, stay on it. Otherwise create and switch to

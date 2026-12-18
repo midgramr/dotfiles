@@ -1,11 +1,11 @@
 vim.pack.add({
   { src = utils.gh 'smart-splits-nvim/smart-splits.nvim', name = 'smart-splits' },
-  { src = utils.gh 'smart-splits-nvim/backend-kitty', name = 'backend-kitty' },
+  { src = utils.gh 'adriankarlen/smart-splits-backend-herdr', name = 'smart-splits-backend-herdr' },
 }, { confirm = false })
 
-require('smart-splits-backend-kitty').setup {}
+require('smart-splits-backend-herdr').setup {}
 require('smart-splits').setup {
-  mux = { backend = 'smart-splits-backend-kitty' },
+  mux = { backend = 'smart-splits-backend-herdr' },
 }
 
 local splits = require 'smart-splits'

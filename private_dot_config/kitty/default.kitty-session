@@ -1,3 +1,0 @@
-new_tab @@session@@
-cd @@session-path@@
-launch --title "@@session@@" herdr-space "@@session@@"
