@@ -68,6 +68,7 @@ exec --no-startup-id dex --autostart --environment i3
 
 exec --no-startup-id caffeine
 exec --no-startup-id dunst
+exec --no-startup-id ~/.local/bin/herdr-notify
 exec --no-startup-id xset r rate 200 40
 exec --no-startup-id xrdb -merge ~/.Xresources
 exec --no-startup-id xrandr --output DP-2 --mode 5120x2160

@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# Desktop notifications for herdr agents that finish or need input; clicking one
+# focuses the agent's workspace/tab in herdr and raises the kitty window.
+import fcntl, json, os, selectors, socket, subprocess, sys, threading, time
+
+SOCK = os.path.expanduser("~/.config/herdr/herdr.sock")
+NOTIFY_ON = {"done": "finished", "blocked": "needs input"}
+LIFECYCLE = ["pane.created", "pane.closed", "pane.agent_detected"]
+
+lock = open(os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "herdr-notify.lock"), "w")
+try:
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    sys.exit(0)
+
+
+def herdr(*args):
+    out = subprocess.run(["herdr", *args], capture_output=True, text=True, check=True).stdout
+    return json.loads(out)["result"] if out.strip() else None
+
+
+def subscribe(subscriptions):
+    s = socket.socket(socket.AF_UNIX)
+    s.connect(SOCK)
+    req = {"id": "herdr-notify", "method": "events.subscribe", "params": {"subscriptions": subscriptions}}
+    s.sendall((json.dumps(req) + "\n").encode())
+    return s
+
+
+def lines(s, buf):
+    data = s.recv(65536)
+    if not data:
+        raise ConnectionError("herdr closed the socket")
+    buf += data
+    *done, rest = buf.split(b"\n")
+    for line in done:
+        msg = json.loads(line)
+        if "error" in msg:
+            raise RuntimeError(msg["error"])
+        if "event" in msg:
+            yield msg
+    buf[:] = rest
+
+
+def notify(event):
+    pane_id, ws = event["pane_id"], event["workspace_id"]
+    pane = herdr("pane", "get", pane_id)["pane"]
+    workspaces = {w["workspace_id"]: w["label"] for w in herdr("workspace", "list")["workspaces"]}
+    tab = herdr("tab", "get", pane["tab_id"])["tab"]
+    agent = event.get("display_agent") or event.get("agent") or "agent"
+    title = f"{agent} {NOTIFY_ON[event['agent_status']]}"
+    body = f"{workspaces.get(ws, ws)} › {tab.get('label', pane['tab_id'])}"
+    if pane.get("terminal_title_stripped"):
+        body += f"\n{pane['terminal_title_stripped']}"
+    clicked = subprocess.run(
+        ["notify-send", "--app-name=herdr", "-A", "default=Open", title, body],
+        capture_output=True, text=True,
+    ).stdout.strip()
+    if clicked == "default":
+        herdr("workspace", "focus", ws)
+        herdr("tab", "focus", pane["tab_id"])
+        subprocess.run(["i3-msg", '[class="kitty"] focus'], capture_output=True)
+
+
+def watch():
+    sel = selectors.DefaultSelector()
+    ctl, ctl_buf = subscribe([{"type": t} for t in LIFECYCLE]), bytearray()
+    sel.register(ctl, selectors.EVENT_READ, "ctl")
+    status = None
+    while True:
+        if status is None:
+            panes = herdr("pane", "list")["panes"]
+            status, status_buf = subscribe([{"type": "pane.agent_status_changed", "pane_id": p["pane_id"]} for p in panes]), bytearray()
+            sel.register(status, selectors.EVENT_READ, "status")
+        for key, _ in sel.select():
+            if key.data == "ctl":
+                if list(lines(ctl, ctl_buf)):
+                    sel.unregister(status)
+                    status.close()
+                    status = None
+                    break
+                continue
+            for msg in lines(status, status_buf):
+                if msg["data"]["agent_status"] in NOTIFY_ON:
+                    threading.Thread(target=notify, args=(msg["data"],), daemon=True).start()
+
+
+while True:
+    try:
+        watch()
+    except (OSError, RuntimeError, subprocess.CalledProcessError, ValueError) as e:
+        print(f"herdr-notify: {e}; retrying", file=sys.stderr)
+        time.sleep(5)

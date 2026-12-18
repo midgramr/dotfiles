@@ -22,8 +22,8 @@ close_pane = ["prefix+x", "super+w"]
 close_tab = ["prefix+shift+x", "super+shift+w"]
 copy_mode = ["prefix+[", "super+f"]
 edit_scrollback = ["prefix+e", "super+x"]
-workspace_picker = ["prefix+w", "alt+f"]
-previous_workspace = "alt+tab"
+workspace_picker = "prefix+w"
+last_pane = "alt+tab"
 reload_config = ["prefix+shift+r", "super+r"]
 
 [theme]
@@ -52,7 +52,7 @@ teal          = "#20c9cb"
 peach         = "#ea9875"
 
 [ui.toast]
-delivery = "terminal"
+delivery = "herdr"
 
 [[keys.command]]
 key = "prefix+a"
@@ -66,29 +66,39 @@ p=$("$h" tab create --workspace "$ws" --label "$n" --focus | jq -r .result.root_
 '''
 description = "new claude agent tab"
 
+[[keys.command]]
+key = ["prefix+f", "alt+f"]
+type = "popup"
+command = '''
+h="$HERDR_BIN_PATH"
+id=$("$h" workspace list | jq -r '.result.workspaces[] | "\(.workspace_id)\t\(.label)"' | fzf --with-nth=2 --delimiter='\t' | cut -f1)
+[ -n "$id" ] && "$h" workspace focus "$id" >/dev/null
+'''
+description = "fzf workspace picker"
+
 [ui.sound]
 enabled = false
 
 [[keys.command]]
 key = "alt+h"
-type = "plugin_action"
-command = "smart-splits-backend-herdr.left"
+type = "shell"
+command = '"$HOME/.config/herdr/navigate.sh" left'
 description = "navigate left (neovim/herdr)"
 
 [[keys.command]]
 key = "alt+j"
-type = "plugin_action"
-command = "smart-splits-backend-herdr.down"
+type = "shell"
+command = '"$HOME/.config/herdr/navigate.sh" down'
 description = "navigate down (neovim/herdr)"
 
 [[keys.command]]
 key = "alt+k"
-type = "plugin_action"
-command = "smart-splits-backend-herdr.up"
+type = "shell"
+command = '"$HOME/.config/herdr/navigate.sh" up'
 description = "navigate up (neovim/herdr)"
 
 [[keys.command]]
 key = "alt+l"
-type = "plugin_action"
-command = "smart-splits-backend-herdr.right"
+type = "shell"
+command = '"$HOME/.config/herdr/navigate.sh" right'
 description = "navigate right (neovim/herdr)"
