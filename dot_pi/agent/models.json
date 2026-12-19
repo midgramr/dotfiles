@@ -1,0 +1,13 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "openrouter": {
+      "compat": {
+        "openRouterRouting": {
+          "data_collection": "deny",
+          "zdr": true
+        }
+      }
+    }
+  }
+}
