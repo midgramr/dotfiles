@@ -5,7 +5,13 @@
       "compat": {
         "openRouterRouting": {
           "data_collection": "deny",
-          "zdr": true
+          "zdr": true,
+          "only": [
+            "particle-ai/us",
+            "morph/fp8",
+            "coreweave/fp8",
+            "parasail/fp8"
+          ]
         }
       }
     }

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Focus the immediately previous Herdr workspace (maintained by herdr-workspace-watcher).
+set -euo pipefail
+
+herdr="${HERDR_BIN_PATH:-herdr}"
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/herdr"
+state_file="$state_dir/previous-workspace"
+cur="${HERDR_ACTIVE_WORKSPACE_ID:-}"
+prev=$(cat "$state_file" 2>/dev/null || true)
+
+[ -n "$prev" ] && [ "$prev" != "$cur" ] || exit 0
+"$herdr" workspace focus "$prev" >/dev/null 2>&1 || exit 0
+
+# Fallback if the watcher is restarting; the event writes the same value.
+if [ -n "$cur" ]; then
+  mkdir -p "$state_dir"
+  printf '%s\n' "$cur" > "$state_file"
+fi

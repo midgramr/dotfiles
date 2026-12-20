@@ -36,6 +36,7 @@ packages:
       - "FelixKratz/formulae"
     brews:
       - "FelixKratz/formulae/borders"
+      - "terminal-notifier"
     casks:
       - "chatgpt"
       - "codex"

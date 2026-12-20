@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 # Desktop notifications for herdr agents that finish or need input; clicking one
 # focuses the agent's workspace/tab in herdr and raises the kitty window.
-import fcntl, json, os, selectors, socket, subprocess, sys, threading, time
+import fcntl, json, os, selectors, shlex, shutil, socket, subprocess, sys, threading, time
 
-SOCK = os.path.expanduser("~/.config/herdr/herdr.sock")
+SOCK = os.environ.get("HERDR_SOCKET_PATH") or os.path.expanduser("~/.config/herdr/herdr.sock")
+HERDR = os.environ.get("HERDR_BIN_PATH") or shutil.which("herdr") or "/opt/homebrew/bin/herdr"
+DARWIN = sys.platform == "darwin"
+TERMINAL_NOTIFIER = shutil.which("terminal-notifier") or "/opt/homebrew/bin/terminal-notifier"
 NOTIFY_ON = {"done": "finished", "blocked": "needs input"}
 LIFECYCLE = ["pane.created", "pane.closed", "pane.agent_detected"]
 
@@ -15,7 +18,7 @@ except BlockingIOError:
 
 
 def herdr(*args):
-    out = subprocess.run(["herdr", *args], capture_output=True, text=True, check=True).stdout
+    out = subprocess.run([HERDR, *args], capture_output=True, text=True, check=True).stdout
     return json.loads(out)["result"] if out.strip() else None
 
 
@@ -52,6 +55,21 @@ def notify(event):
     body = f"{workspaces.get(ws, ws)} › {tab.get('label', pane['tab_id'])}"
     if pane.get("terminal_title_stripped"):
         body += f"\n{pane['terminal_title_stripped']}"
+    if DARWIN:
+        if not os.path.exists(TERMINAL_NOTIFIER):
+            print("herdr-notify: terminal-notifier not found (brew install terminal-notifier)", file=sys.stderr)
+            return
+        click = (
+            f"{shlex.quote(HERDR)} workspace focus {shlex.quote(ws)}; "
+            f"{shlex.quote(HERDR)} tab focus {shlex.quote(pane['tab_id'])}; "
+            "/usr/bin/open -a kitty"
+        )
+        subprocess.run(
+            [TERMINAL_NOTIFIER, "-title", title, "-message", body,
+             "-group", pane_id, "-execute", click],
+            capture_output=True, text=True,
+        )
+        return
     clicked = subprocess.run(
         ["notify-send", "--app-name=herdr", "-A", "default=Open", title, body],
         capture_output=True, text=True,
