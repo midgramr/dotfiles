@@ -8,7 +8,6 @@ description: Post an MR review request to #scrum-data-products on Slack, with th
 ## Ticket
 Take it from the current herdr workspace. Its label is the ticket key (e.g. `DATPRD-5946`); get the title from Jira:
 `herdr workspace get "$HERDR_WORKSPACE_ID" | jq -r .result.workspace.label`
-The ticket's notes are in `~/.local/share/kitty-sessions/notes/<KEY>.md`. Read them for the summary.
 If the label is not a ticket key, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
 
 ## Gather

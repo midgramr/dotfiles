@@ -13,7 +13,7 @@ Never use any Firefox MCP / browser automation tools when creating or debugging 
 
 ## 1. Get the palette from the local source of truth
 
-Do not invent hex codes. Find an existing theme for the colorscheme — e.g. for cendre look at `~/.config/wezterm/colors/<name>.toml`, `~/.config/kitty/<name>.conf`, `~/.config/nvim/plugin/colorscheme.lua`, or the Obsidian/pi theme JSON/CSS in the chezmoi repo (`~/.local/share/chezmoi`). Prefer the variant already used elsewhere in the dotfiles (cendre uses `hard`).
+Do not invent hex codes. Find an existing theme for the colorscheme — e.g. for cendre look at `~/.config/wezterm/colors/<name>.toml`, `~/.config/nvim/plugin/colorscheme.lua`, or the Obsidian/pi theme JSON/CSS in the chezmoi repo (`~/.local/share/chezmoi`). Prefer the variant already used elsewhere in the dotfiles (cendre uses `hard`).
 
 Map by meaning, not position:
 

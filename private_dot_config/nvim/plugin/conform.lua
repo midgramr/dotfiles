@@ -10,6 +10,7 @@ conform.setup {
     zsh = { 'shfmt' },
     c = { 'clang-format' },
     cpp = { 'clang-format' },
+    cs = { 'csharpier' },
     java = { 'palantir-java-format' },
     python = { 'ruff' },
     tex = { 'tex-fmt' },

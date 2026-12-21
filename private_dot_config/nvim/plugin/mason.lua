@@ -6,7 +6,12 @@ vim.pack.add({
   },
 }, { confirm = false })
 
-require('mason').setup()
+require('mason').setup {
+  registries = {
+    'github:mason-org/mason-registry',
+    'github:Crashdummyy/mason-registry', -- roslyn
+  },
+}
 require('mason-tool-installer').setup {
   auto_update = true,
   ensure_installed = {
@@ -25,9 +30,14 @@ require('mason-tool-installer').setup {
     'marksman',
     'pyright',
     'typescript-language-server',
+    'roslyn',
+
+    -- debug adapters
+    'netcoredbg',
 
     -- formatters
     'clang-format',
+    'csharpier',
     'mbake',
     'palantir-java-format',
     'prettier',

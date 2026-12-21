@@ -8,7 +8,6 @@ description: For the Jira ticket of the current herdr workspace, create/switch t
 ## Ticket
 Take it from the current herdr workspace. Its label is the ticket key (e.g. `DATPRD-5946`); get the title from Jira:
 `herdr workspace get "$HERDR_WORKSPACE_ID" | jq -r .result.workspace.label`
-The ticket's notes are in `~/.local/share/kitty-sessions/notes/<KEY>.md`.
 If the label is not a ticket key, use the branch name instead (e.g. `kkz-DATPRD-5946-...` → `DATPRD-5946`). Link: `https://thetradedesk.atlassian.net/browse/<KEY>`.
 
 ## Steps
@@ -20,7 +19,7 @@ If the label is not a ticket key, use the branch name instead (e.g. `kkz-DATPRD-
 3. **Push**: `git push -u origin HEAD`.
 4. **MR**: If `glab mr list --source-branch "$(git branch --show-current)"` shows none, create one:
    `glab mr create --title "<KEY>: <title>" --description "$desc" --target-branch main --remove-source-branch --yes`
-   with this description (summary from the diff vs `origin/main` and the ticket notes):
+   with this description (summary from the diff vs `origin/main`):
    ```
    https://thetradedesk.atlassian.net/browse/<KEY>
 
