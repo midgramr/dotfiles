@@ -3,8 +3,8 @@ onboarding = false
 [keys]
 prefix = "ctrl+a"
 focus_pane_left = "prefix+h"
-next_workspace = "prefix+j"
-previous_workspace = "prefix+k"
+next_workspace = ["prefix+j", "alt+shift+j"]
+previous_workspace = ["prefix+k", "alt+shift+k"]
 focus_pane_right = "prefix+l"
 swap_pane_left = ["prefix+shift+h", "ctrl+alt+h"]
 swap_pane_down = ["prefix+shift+j", "ctrl+alt+j"]
@@ -22,8 +22,6 @@ copy_mode = ["prefix+[", "super+f"]
 edit_scrollback = ["prefix+e", "super+x"]
 workspace_picker = "prefix+w"
 open_notification_target = ["prefix+o", "alt+o"]
-previous_workspace = "alt+shift+k"
-next_workspace = "alt+shift+j"
 reload_config = ["prefix+shift+r", "super+r"]
 
 [ui]
@@ -54,10 +52,6 @@ red           = "#d25780"
 blue          = "#4e89a2"
 teal          = "#20c9cb"
 peach         = "#ea9875"
-
-[ui]
-pane_outer_borders = false
-pane_gaps = false
 
 [ui.toast]
 delivery = "herdr"
