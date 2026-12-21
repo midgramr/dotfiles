@@ -3,7 +3,9 @@ vim.pack.add({
   { src = utils.gh 'adriankarlen/smart-splits-backend-herdr', name = 'smart-splits-backend-herdr' },
 }, { confirm = false })
 
-require('smart-splits-backend-herdr').setup {}
+require('smart-splits-backend-herdr').setup {
+  transport = 'cli',
+}
 require('smart-splits').setup {
   mux = { backend = 'smart-splits-backend-herdr' },
 }

@@ -11,22 +11,24 @@ swap_pane_down = ["prefix+shift+j", "ctrl+alt+j"]
 swap_pane_up = ["prefix+shift+k", "ctrl+alt+k"]
 swap_pane_right = ["prefix+shift+l", "ctrl+alt+l"]
 resize_pane_left = "alt+shift+h"
-resize_pane_down = "alt+shift+j"
-resize_pane_up = "alt+shift+k"
 resize_pane_right = "alt+shift+l"
 split_vertical = ["prefix+v", "alt+backslash"]
 split_horizontal = ["prefix+minus", "alt+minus"]
 switch_tab = ["prefix+1..9", "alt+1..9", "super+1..9"]
-new_tab = ["prefix+c", "super+t"]
+new_tab = "prefix+c"
 close_pane = ["prefix+x", "super+w"]
 close_tab = ["prefix+shift+x", "super+shift+w"]
 copy_mode = ["prefix+[", "super+f"]
 edit_scrollback = ["prefix+e", "super+x"]
 workspace_picker = "prefix+w"
-navigate_workspace_up = ["up", "k"]
-navigate_workspace_down = ["down", "j"]
-last_pane = "alt+tab"
+open_notification_target = ["prefix+o", "alt+o"]
+previous_workspace = "alt+shift+k"
+next_workspace = "alt+shift+j"
 reload_config = ["prefix+shift+r", "super+r"]
+
+[ui]
+pane_outer_borders = false
+pane_gaps = false
 
 [theme]
 name = "terminal"
@@ -61,29 +63,31 @@ pane_gaps = false
 delivery = "herdr"
 
 [[keys.command]]
+key = "super+t"
+type = "shell"
+command = '"$HOME/.config/herdr/new-tab.sh"'
+description = "new tab (next number)"
+
+[[keys.command]]
 key = "prefix+a"
 type = "shell"
-command = '''
-h="$HERDR_BIN_PATH"
-ws="$HERDR_ACTIVE_WORKSPACE_ID"
-n=$("$h" tab list --workspace "$ws" | jq '[.result.tabs[].label | select(test("^[0-9]+$")) | tonumber] | (max // 1) + 1')
-p=$("$h" tab create --workspace "$ws" --label "$n" --focus | jq -r .result.root_pane.pane_id)
-"$h" agent start "$ws-agent-$n" --kind claude --pane "$p"
-'''
+command = '"$HOME/.config/herdr/new-agent-tab.sh"'
 description = "new claude agent tab"
 
 [[keys.command]]
 key = ["prefix+f", "alt+f"]
 type = "popup"
-command = '''
-h="$HERDR_BIN_PATH"
-id=$("$h" workspace list | jq -r '.result.workspaces[] | "\(.workspace_id)\t\(.label)"' | fzf --with-nth=2 --delimiter='\t' | cut -f1)
-[ -n "$id" ] && "$h" workspace focus "$id" >/dev/null
-'''
+command = '"$HOME/.config/herdr/workspace-picker.sh"'
 description = "fzf workspace picker"
 
 [ui.sound]
 enabled = false
+
+[[keys.command]]
+key = "alt+tab"
+type = "shell"
+command = '"$HOME/.local/bin/herdr-workspace-prev"'
+description = "focus previous workspace"
 
 [[keys.command]]
 key = "alt+h"

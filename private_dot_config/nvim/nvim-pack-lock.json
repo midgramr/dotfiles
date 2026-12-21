@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "backend-kitty": {
+      "rev": "a17ad9730a5e63f05f698d0cd797a73ba0f41bb8",
+      "src": "https://github.com/smart-splits-nvim/backend-kitty"
+    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
@@ -28,6 +32,10 @@
     "conform": {
       "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
+    },
+    "diffview": {
+      "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
+      "src": "https://github.com/sindrets/diffview.nvim"
     },
     "everforest": {
       "rev": "85a86eb62409e3ec88713bff3d1b9d7374e112e4",

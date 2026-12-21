@@ -37,3 +37,20 @@ enabled_layouts splits
 # smart-splits.nvim and kitty-scrollback.nvim use this local socket.
 allow_remote_control socket-only
 listen_on {{ if eq .chezmoi.os "linux" }}unix:@kitty-{kitty_pid}{{ else }}unix:kitty-{kitty_pid}{{ end }}
+{{ if eq .chezmoi.os "darwin" }}
+# Let Herdr receive the Cmd/super chords used by its direct keybindings.
+map super+1
+map super+2
+map super+3
+map super+4
+map super+5
+map super+6
+map super+7
+map super+8
+map super+9
+map super+t
+map super+w
+map super+shift+w
+map super+f
+map super+r
+{{ end -}}
